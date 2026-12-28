@@ -56,6 +56,9 @@ dependencies {
     // official (Mojang) mappings used by this workspace.
     implementation fg.deobf("local:refinedstorage:1.12.4")
     implementation fg.deobf("local:projecte:1.20.1-PE1.0.1")
+    // Beyond Dimensions is optional at runtime; only used for the compatibility layer.
+    compileOnly fg.deobf("local:beyonddimensions:0.7.30")
+    runtimeOnly fg.deobf("local:beyonddimensions:0.7.30")
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -83,7 +86,7 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors,
                 'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-                'MixinConfigs'            : 'emc_rs.mixins.json'
+                'MixinConfigs'            : 'emc_rs.mixins.json,emc_rs_bd.mixins.json'
         ])
     }
     finalizedBy 'reobfJar'
