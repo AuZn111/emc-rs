@@ -1,2 +1,2 @@
 Manifest-Version: 1.0
-MixinConfigs: emc_rs.mixins.json
+MixinConfigs: emc_rs.mixins.json,emc_rs_bd.mixins.json
