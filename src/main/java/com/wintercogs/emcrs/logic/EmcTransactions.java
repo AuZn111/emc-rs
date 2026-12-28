@@ -52,10 +52,7 @@ public final class EmcTransactions {
 
     @Nullable
     public static IKnowledgeProvider getProvider(@Nullable ServerPlayer player) {
-        if (player == null) {
-            return null;
-        }
-        return player.getCapability(PECapabilities.KNOWLEDGE_CAPABILITY).resolve().orElse(null);
+        return EmcCore.getProvider(player);
     }
 
     @NotNull
@@ -76,31 +73,7 @@ public final class EmcTransactions {
      */
     @NotNull
     public static Map<ItemInfo, Integer> getBuyCounts(@NotNull IKnowledgeProvider provider) {
-        Map<ItemInfo, Integer> result = new HashMap<>();
-        BigInteger emc = provider.getEmc();
-        if (emc.signum() <= 0) {
-            return result;
-        }
-
-        EmcBlacklist.Matcher buyBlacklist = EmcBlacklist.buy();
-        for (ItemInfo info : provider.getKnowledge()) {
-            if (buyBlacklist.matches(info)) {
-                continue;
-            }
-            long value = IEMCProxy.INSTANCE.getValue(info);
-            if (value <= 0L) {
-                continue;
-            }
-            BigInteger affordable = emc.divide(BigInteger.valueOf(value));
-            if (affordable.signum() <= 0) {
-                continue;
-            }
-            int count = affordable.min(MAX_DISPLAYED_COUNT).intValue();
-            if (count > 0) {
-                result.put(info, count);
-            }
-        }
-        return result;
+        return EmcCore.getBuyCounts(provider);
     }
 
     @NotNull
@@ -261,31 +234,20 @@ public final class EmcTransactions {
     }
 
     public static void learn(@NotNull IKnowledgeProvider provider, @NotNull ServerPlayer owner, @NotNull ItemInfo info) {
-        ItemInfo persistent = IEMCProxy.INSTANCE.getPersistentInfo(info);
-        if (!provider.hasKnowledge(persistent)
-                && !MinecraftForge.EVENT_BUS.post(new PlayerAttemptLearnEvent(owner, info, persistent))
-                && provider.addKnowledge(persistent)) {
-            provider.syncKnowledgeChange(owner, persistent, true);
-        }
+        EmcCore.learn(provider, owner, info);
     }
 
     public static void addEmc(@NotNull IKnowledgeProvider provider, @NotNull ServerPlayer owner, @NotNull BigInteger gain) {
-        if (gain.signum() <= 0) {
-            return;
-        }
-        setEmc(provider, owner, provider.getEmc().add(gain));
+        EmcCore.addEmc(provider, owner, gain);
     }
 
     public static void setEmc(@NotNull IKnowledgeProvider provider, @NotNull ServerPlayer owner, @NotNull BigInteger emc) {
-        BigInteger value = emc.signum() < 0 ? BigInteger.ZERO : emc;
-        provider.setEmc(value);
-        provider.syncEmc(owner);
-        PlayerHelper.updateScore(owner, PlayerHelper.SCOREBOARD_EMC, value);
+        EmcCore.setEmc(provider, owner, emc);
     }
 
     @NotNull
     public static String formatEmc(@NotNull BigInteger emc) {
-        return Constants.EMC_FORMATTER.format(emc);
+        return EmcCore.formatEmc(emc);
     }
 
     @NotNull
