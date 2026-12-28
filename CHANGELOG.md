@@ -2,6 +2,22 @@
 
 All notable changes to EMC × Refined Storage.
 
+## 3.6.0
+
+### Added
+
+- Optional **Beyond Dimensions (超越维度)** network compatibility. BD remains optional; the mod still loads without it.
+- Inserting items into a BD dimension network now auto-converts eligible items to EMC, using the same progression gate, `sell` blacklist and NBT protection as the RS side.
+- BD terminals display the virtual EMC purchase counts; extraction consumes real BD stock first and falls back to EMC for the remainder.
+- BD network screens show the current EMC balance; virtual counts refresh about once per second.
+- First-time transmutation-table unlock now also settles eligible existing BD network stock once.
+- New mixin config `emc_rs_bd.mixins.json` with a plugin that enables the BD mixins only when BD is present.
+
+### Verified
+
+- BD 0.7.27 server test: locked inserts store normally and only record knowledge; unlocked inserts auto-sell; extraction uses real stock first and EMC for the shortfall; NBT items are preserved; catch-up converts old stock once.
+- BD 0.7.30 loads with the compatibility mixin applied.
+
 ## 3.5.1
 
 ### Changed
