@@ -2,7 +2,7 @@ package com.wintercogs.emcrs.client.bd;
 
 import com.wintercogs.beyonddimensions.api.storage.key.IStackKey;
 import com.wintercogs.beyonddimensions.api.storage.key.impl.ItemStackKey;
-import com.wintercogs.emcrs.logic.EmcTransactions;
+import com.wintercogs.emcrs.logic.EmcCore;
 import com.wintercogs.emcrs.logic.GateClientState;
 import moze_intel.projecte.api.ItemInfo;
 import moze_intel.projecte.api.capabilities.IKnowledgeProvider;
@@ -40,7 +40,7 @@ public final class BdClientEmcVirtual {
         }
 
         Map<IStackKey<?>, Long> result = new HashMap<>();
-        for (Map.Entry<ItemInfo, Integer> entry : EmcTransactions.getBuyCounts(provider).entrySet()) {
+        for (Map.Entry<ItemInfo, Integer> entry : EmcCore.getBuyCounts(provider).entrySet()) {
             ItemStack stack = entry.getKey().createStack();
             if (stack.isEmpty() || entry.getValue() == null || entry.getValue() <= 0) {
                 continue;
