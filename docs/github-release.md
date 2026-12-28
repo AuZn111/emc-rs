@@ -1,8 +1,21 @@
-# EMC × Refined Storage 3.6.0
+# EMC × Refined Storage 3.6.1
 
 **AI-created mod** — code, feature design, documentation and cover art were created and implemented by AI.
 
 Blockless **ProjectE × Refined Storage** bridge for **Minecraft 1.20.1 / Forge**, with optional **Beyond Dimensions (超越维度)** network compatibility.
+
+## Fixed in 3.6.1
+
+- **Refined Storage is now optional.** The mod can load in a Beyond Dimensions-only modpack (ProjectE + Beyond Dimensions, no Refined Storage).
+- RS-specific mixins, client events and action packets are registered only when Refined Storage is installed.
+- Shared ProjectE EMC logic moved to an RS-free `EmcCore`.
+- With Refined Storage installed, the RS and BD integrations both remain active.
+
+### Verified in 3.6.1
+
+- Dedicated server and dev client start with Beyond Dimensions 0.7.30 + ProjectE and **without** Refined Storage.
+- BD functional test: locked inserts store normally; unlocked inserts auto-sell; extraction consumes 2 real iron + 1 EMC.
+- With Refined Storage present, both `emc_rs.mixins.json` and `emc_rs_bd.mixins.json` apply.
 
 ## New in 3.6.0: Beyond Dimensions compatibility
 
