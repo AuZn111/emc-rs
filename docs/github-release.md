@@ -1,8 +1,14 @@
-# EMC × Refined Storage 3.6.1
+# EMC × Refined Storage 3.6.2
 
 **AI-created mod** — code, feature design, documentation and cover art were created and implemented by AI.
 
 Blockless **ProjectE × Refined Storage** bridge for **Minecraft 1.20.1 / Forge**, with optional **Beyond Dimensions (超越维度)** network compatibility.
+
+## Fixed in 3.6.2
+
+- **JEI now sees the virtual EMC stock.** BD's JEI recipe transfer reads the raw client storage snapshot, so it previously reported materials as missing even when the BD terminal displayed an EMC-purchasable count.
+- A client-side mixin appends the virtual EMC counts to the JEI transfer availability calculation. The `+` transfer and missing-ingredient highlights now match the terminal.
+- JEI 15.74 + BD 0.7.30 client load verified; the mixin applies cleanly.
 
 ## Fixed in 3.6.1
 
