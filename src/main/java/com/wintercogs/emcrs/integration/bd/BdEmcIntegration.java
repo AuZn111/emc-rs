@@ -7,7 +7,7 @@ import com.wintercogs.beyonddimensions.api.storage.key.KeyAmount;
 import com.wintercogs.beyonddimensions.api.storage.key.impl.ItemStackKey;
 import com.wintercogs.emcrs.config.EmcConfig;
 import com.wintercogs.emcrs.logic.EmcBlacklist;
-import com.wintercogs.emcrs.logic.EmcTransactions;
+import com.wintercogs.emcrs.logic.EmcCore;
 import com.wintercogs.emcrs.logic.TransmutationGate;
 import moze_intel.projecte.api.ItemInfo;
 import moze_intel.projecte.api.capabilities.IKnowledgeProvider;
@@ -63,7 +63,7 @@ public final class BdEmcIntegration {
         if (owner == null) {
             return false;
         }
-        IKnowledgeProvider provider = EmcTransactions.getProvider(owner);
+        IKnowledgeProvider provider = EmcCore.getProvider(owner);
         if (provider == null) {
             return false;
         }
@@ -78,7 +78,7 @@ public final class BdEmcIntegration {
         if (!canUseEmc) {
             if (!EmcConfig.CONVERT_WITHOUT_TABLE.get()) {
                 if (!simulate && IEMCProxy.INSTANCE.getValue(info) > 0L) {
-                    EmcTransactions.learn(provider, owner, info);
+                    EmcCore.learn(provider, owner, info);
                 }
                 return false;
             }
@@ -100,8 +100,8 @@ public final class BdEmcIntegration {
 
         if (!simulate) {
             BigInteger gain = BigInteger.valueOf(unitValue).multiply(BigInteger.valueOf(amount));
-            EmcTransactions.learn(provider, owner, info);
-            EmcTransactions.addEmc(provider, owner, gain);
+            EmcCore.learn(provider, owner, info);
+            EmcCore.addEmc(provider, owner, gain);
         }
         return true;
     }
@@ -122,7 +122,7 @@ public final class BdEmcIntegration {
         if (owner == null) {
             return 0L;
         }
-        IKnowledgeProvider provider = EmcTransactions.getProvider(owner);
+        IKnowledgeProvider provider = EmcCore.getProvider(owner);
         if (provider == null || !TransmutationGate.canUseEmc(owner)) {
             return 0L;
         }
@@ -147,7 +147,7 @@ public final class BdEmcIntegration {
 
         if (!simulate) {
             BigInteger cost = BigInteger.valueOf(value).multiply(BigInteger.valueOf(take));
-            EmcTransactions.setEmc(provider, owner, provider.getEmc().subtract(cost));
+            EmcCore.setEmc(provider, owner, provider.getEmc().subtract(cost));
         }
         return take;
     }
@@ -168,7 +168,7 @@ public final class BdEmcIntegration {
         }
         player.getPersistentData().putBoolean(CATCH_UP_KEY, true);
 
-        IKnowledgeProvider provider = EmcTransactions.getProvider(player);
+        IKnowledgeProvider provider = EmcCore.getProvider(player);
         if (provider == null) {
             return;
         }
@@ -207,14 +207,14 @@ public final class BdEmcIntegration {
                 long count = extracted.amount();
                 sold += (int) Math.min(Integer.MAX_VALUE, count);
                 gained = gained.add(BigInteger.valueOf(unitValue).multiply(BigInteger.valueOf(count)));
-                EmcTransactions.learn(provider, player, info);
+                EmcCore.learn(provider, player, info);
             }
         }
 
         if (gained.signum() > 0) {
-            EmcTransactions.addEmc(provider, player, gained);
+            EmcCore.addEmc(provider, player, gained);
             player.displayClientMessage(Component.translatable(
-                    "message.emc_rs.network.catch_up", sold, EmcTransactions.formatEmc(gained)), false);
+                    "message.emc_rs.network.catch_up", sold, EmcCore.formatEmc(gained)), false);
         }
     }
 }
