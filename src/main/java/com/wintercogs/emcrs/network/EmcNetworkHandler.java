@@ -1,6 +1,7 @@
 package com.wintercogs.emcrs.network;
 
 import com.wintercogs.emcrs.EMCRS;
+import net.minecraftforge.fml.ModList;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.network.PacketDistributor;
@@ -20,10 +21,12 @@ public final class EmcNetworkHandler {
     }
 
     public static void register() {
-        CHANNEL.registerMessage(0, EmcActionPacket.class,
-                EmcActionPacket::encode,
-                EmcActionPacket::decode,
-                EmcActionPacket::handle);
+        if (ModList.get().isLoaded("refinedstorage")) {
+            CHANNEL.registerMessage(0, EmcActionPacket.class,
+                    EmcActionPacket::encode,
+                    EmcActionPacket::decode,
+                    EmcActionPacket::handle);
+        }
         CHANNEL.registerMessage(1, GateStatePacket.class,
                 GateStatePacket::encode,
                 GateStatePacket::decode,
