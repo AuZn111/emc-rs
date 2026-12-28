@@ -5,7 +5,7 @@
 **Project summary:** A blockless ProjectE × Refined Storage bridge with automatic EMC buy/sell, live EMC balance, stable quantity sync, NBT/enchantment protection, a Transmutation Table progression gate, one-time catch-up settlement and a learned-item learning panel. Optional Beyond Dimensions network compatibility is included. For Minecraft 1.20.1 / Forge.
 
 - Mod ID: `emc_rs`
-- Version: `3.6.0`
+- Version: `3.6.1`
 - License: MIT
 - Minecraft: `1.20.1`
 - Loader: Forge `47.x`
@@ -75,6 +75,7 @@ The result is a clean, blockless bridge that feels like a natural part of Refine
 ### Beyond Dimensions compatibility (3.6.0, optional)
 
 - Beyond Dimensions (超越维度) is an **optional** dependency; the mod still loads without it.
+- Refined Storage is also optional since 3.6.1: a Beyond Dimensions-only setup (ProjectE + BD, no RS) works.
 - When BD is installed, its dimension network storage uses the same EMC rules:
   - Inserting eligible items into a BD network auto-converts them to the network owner's EMC.
   - The progression gate, sell blacklist, NBT protection and no-EMC protection apply exactly as on the RS side.
@@ -123,7 +124,7 @@ The result is a clean, blockless bridge that feels like a natural part of Refine
 
 1. Install Minecraft 1.20.1 + Forge 47.x.
 2. Put these jars in `mods/`:
-   - `emc_rs-3.6.0.jar`
+   - `emc_rs-3.6.1.jar`
    - `refinedstorage-1.12.4.jar`
    - `ProjectE-1.20.1-PE1.0.1.jar`
 3. Launch the game. No new block or item has to be crafted.
@@ -240,6 +241,7 @@ Set `progression.requireTransmutationTable = false`. To keep the gate but still 
 ## Changelog
 
 - 3.5.1: Learning Bar now opens the actual ProjectE Transmutation Table GUI (left input circle); removed the custom panel.
+- 3.6.1: Refined Storage is optional; RS-only classes/mixins register only when RS is present.
 - 3.6.0: optional Beyond Dimensions network compatibility.
 - 3.5.0: learned-item panel; record cursor/filter items; automatic learning of RS crafting-terminal output.
 - 3.4.0: one-time catch-up settlement of real network stock on first unlock; `convertExistingStock` option.
