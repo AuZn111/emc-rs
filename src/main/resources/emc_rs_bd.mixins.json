@@ -1,0 +1,16 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.wintercogs.emcrs.mixin.bd",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "com.wintercogs.emcrs.mixin.BdMixinPlugin",
+  "mixins": [
+    "UnifiedStorageMixin"
+  ],
+  "client": [
+    "ClientNetStorageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
