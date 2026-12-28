@@ -5,7 +5,7 @@
 **Project summary:** A blockless ProjectE × Refined Storage bridge with automatic EMC buy/sell, live EMC balance, stable quantity sync, NBT/enchantment protection, a Transmutation Table progression gate, one-time catch-up settlement and a learned-item learning panel. Optional Beyond Dimensions network compatibility is included. For Minecraft 1.20.1 / Forge.
 
 - Mod ID: `emc_rs`
-- Version: `3.6.1`
+- Version: `3.6.2`
 - License: MIT
 - Minecraft: `1.20.1`
 - Loader: Forge `47.x`
@@ -75,6 +75,7 @@ The result is a clean, blockless bridge that feels like a natural part of Refine
 ### Beyond Dimensions compatibility (3.6.0, optional)
 
 - Beyond Dimensions (超越维度) is an **optional** dependency; the mod still loads without it.
+- Since 3.6.2, BD JEI recipe transfer also counts the virtual EMC stock; missing-ingredient highlighting matches the terminal.
 - Refined Storage is also optional since 3.6.1: a Beyond Dimensions-only setup (ProjectE + BD, no RS) works.
 - When BD is installed, its dimension network storage uses the same EMC rules:
   - Inserting eligible items into a BD network auto-converts them to the network owner's EMC.
@@ -115,7 +116,8 @@ The result is a clean, blockless bridge that feels like a natural part of Refine
 | Minecraft | 1.20.1 |
 | Forge | 47.x |
 | ProjectE | 1.20.1-PE1.0.1 |
-| Refined Storage | 1.12.4 |
+| Refined Storage | 1.12.4 (optional) |
+| Beyond Dimensions | 0.7.27+ (optional, 0.7.30 verified) |
 | Java | 17 |
 
 ---
@@ -124,9 +126,11 @@ The result is a clean, blockless bridge that feels like a natural part of Refine
 
 1. Install Minecraft 1.20.1 + Forge 47.x.
 2. Put these jars in `mods/`:
-   - `emc_rs-3.6.1.jar`
-   - `refinedstorage-1.12.4.jar`
+   - `emc_rs-3.6.2.jar`
    - `ProjectE-1.20.1-PE1.0.1.jar`
+   - `refinedstorage-1.12.4.jar` (optional)
+   - `beyonddimensions-0.7.30.jar` (optional, 0.7.27+ supported)
+   - Install at least one of Refined Storage / Beyond Dimensions.
 3. Launch the game. No new block or item has to be crafted.
 
 ---
@@ -241,6 +245,7 @@ Set `progression.requireTransmutationTable = false`. To keep the gate but still 
 ## Changelog
 
 - 3.5.1: Learning Bar now opens the actual ProjectE Transmutation Table GUI (left input circle); removed the custom panel.
+- 3.6.2: JEI recipe transfer recognizes virtual EMC counts.
 - 3.6.1: Refined Storage is optional; RS-only classes/mixins register only when RS is present.
 - 3.6.0: optional Beyond Dimensions network compatibility.
 - 3.5.0: learned-item panel; record cursor/filter items; automatic learning of RS crafting-terminal output.
