@@ -2,6 +2,18 @@
 
 All notable changes to EMC × Refined Storage.
 
+## 3.6.2
+
+### Fixed
+
+- JEI recipe transfer (and missing-ingredient highlighting) now includes virtual EMC purchase counts, matching the BD terminal display.
+- Added a client-side BD JEI transfer mixin that appends virtual EMC stock to the transfer availability calculation.
+
+### Verified
+
+- JEI 15.74 + BD 0.7.30 client loads and the transfer helper mixin applies without injection errors.
+- RS/BD server behavior from 3.6.1 is unchanged.
+
 ## 3.6.1
 
 ### Fixed
