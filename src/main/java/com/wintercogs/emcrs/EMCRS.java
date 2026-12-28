@@ -1,11 +1,16 @@
 package com.wintercogs.emcrs;
 
 import com.wintercogs.emcrs.config.EmcConfig;
+import com.wintercogs.emcrs.integration.bd.BdEmcIntegration;
 import com.wintercogs.emcrs.logic.TransmutationGate;
 import com.wintercogs.emcrs.network.EmcNetworkHandler;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -22,9 +27,30 @@ public class EMCRS {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         modBus.addListener(this::commonSetup);
         MinecraftForge.EVENT_BUS.addListener(TransmutationGate::onBlockPlaced);
+        MinecraftForge.EVENT_BUS.addListener(EMCRS::onPlayerLogin);
+        MinecraftForge.EVENT_BUS.addListener(EMCRS::onPlayerTick);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(EmcNetworkHandler::register);
+    }
+
+    private static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            TransmutationGate.syncToClient(player);
+        }
+    }
+
+    private static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) {
+            return;
+        }
+        if (player.tickCount % 20 != 0) {
+            return;
+        }
+        if (!ModList.get().isLoaded("beyonddimensions")) {
+            return;
+        }
+        BdEmcIntegration.tickPlayer(player);
     }
 }
