@@ -2,10 +2,10 @@
 
 **AI-CREATED MOD** — the code, feature design, documentation and cover art of this mod were created and implemented by AI.
 
-**Project summary:** A blockless ProjectE × Refined Storage bridge with automatic EMC buy/sell, live EMC balance, stable quantity sync, NBT/enchantment protection, a Transmutation Table progression gate, one-time catch-up settlement and a learned-item learning panel. For Minecraft 1.20.1 / Forge.
+**Project summary:** A blockless ProjectE × Refined Storage bridge with automatic EMC buy/sell, live EMC balance, stable quantity sync, NBT/enchantment protection, a Transmutation Table progression gate, one-time catch-up settlement and a learned-item learning panel. Optional Beyond Dimensions network compatibility is included. For Minecraft 1.20.1 / Forge.
 
 - Mod ID: `emc_rs`
-- Version: `3.5.1`
+- Version: `3.6.0`
 - License: MIT
 - Minecraft: `1.20.1`
 - Loader: Forge `47.x`
@@ -72,6 +72,17 @@ The result is a clean, blockless bridge that feels like a natural part of Refine
 - Taking a result from an RS crafting terminal (single or Shift crafting) automatically records the crafted output into ProjectE knowledge. Automatic crafting tasks do not trigger this.
 - Config: `[learning] learnOnCraft = true`.
 
+### Beyond Dimensions compatibility (3.6.0, optional)
+
+- Beyond Dimensions (超越维度) is an **optional** dependency; the mod still loads without it.
+- When BD is installed, its dimension network storage uses the same EMC rules:
+  - Inserting eligible items into a BD network auto-converts them to the network owner's EMC.
+  - The progression gate, sell blacklist, NBT protection and no-EMC protection apply exactly as on the RS side.
+  - BD terminals show the virtual EMC purchase counts; real BD stock is consumed first and EMC covers the shortfall.
+  - The BD network screen shows the current EMC balance; virtual counts refresh about once per second.
+  - On first unlock of the transmutation-table gate, eligible existing BD stock is settled once.
+- The BD network's EMC owner is its DimensionsNet owner; the owner must be online.
+
 ### NBT / enchantment protection (3.2.2)
 
 - Items with NBT data — enchantments, damage, custom names, potions, custom data — are **not auto-converted by default**.
@@ -112,7 +123,7 @@ The result is a clean, blockless bridge that feels like a natural part of Refine
 
 1. Install Minecraft 1.20.1 + Forge 47.x.
 2. Put these jars in `mods/`:
-   - `emc_rs-3.5.1.jar`
+   - `emc_rs-3.6.0.jar`
    - `refinedstorage-1.12.4.jar`
    - `ProjectE-1.20.1-PE1.0.1.jar`
 3. Launch the game. No new block or item has to be crafted.
@@ -214,7 +225,7 @@ The owner has not yet obtained a Transmutation Table or Transmutation Tablet. Th
 
 ### Why did my enchanted item disappear?
 
-On 3.2.1 and older, enchanted items could be auto-sold using their base item value. 3.2.2+ protects all NBT items by default. Check that you are on 3.5.0 and `sellNbtItems = false`.
+On 3.2.1 and older, enchanted items could be auto-sold using their base item value. 3.2.2+ protects all NBT items by default. Check that you are on 3.6.0 and `sellNbtItems = false`.
 
 ### Why don't counts refresh immediately?
 
@@ -229,6 +240,7 @@ Set `progression.requireTransmutationTable = false`. To keep the gate but still 
 ## Changelog
 
 - 3.5.1: Learning Bar now opens the actual ProjectE Transmutation Table GUI (left input circle); removed the custom panel.
+- 3.6.0: optional Beyond Dimensions network compatibility.
 - 3.5.0: learned-item panel; record cursor/filter items; automatic learning of RS crafting-terminal output.
 - 3.4.0: one-time catch-up settlement of real network stock on first unlock; `convertExistingStock` option.
 - 3.3.0: Transmutation Table/Tablet progression gate; no-table inserts only record + store by default; new `[progression]` config; bulk recycle/status respect the gate.
