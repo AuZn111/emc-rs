@@ -8,8 +8,9 @@
 一个面向 **Minecraft 1.20.1 / Forge** 的 **等价交换（ProjectE）× 精致存储（Refined Storage）** 联动模组。
 
 - Mod ID：`emc_rs`
-- 当前版本：`3.5.1`
+- 当前版本：`3.6.0`
 - 前置：ProjectE `1.20.1-PE1.0.1`、Refined Storage `1.12.4`、Forge `47.x`
+- 可选兼容：Beyond Dimensions（超越维度）`0.7.27+`（0.7.30 已验证）
 - 许可证：MIT
 - 下载：[GitHub Releases](https://github.com/AuZn111/emc-rs/releases)
 - 单人使用优化；无需额外方块。
@@ -81,6 +82,17 @@
   - 虚拟 EMC 商品（只处理真实库存）
 - 每个网络/主人只补结算一次；重复 tick 不会重复扣物品。重启后重新扫描也是幂等的，已转换的物品不会再次产生 EMC。
 
+### 超越维度兼容（可选，3.6.0）
+
+- 安装 **Beyond Dimensions（超越维度）** 后，BD 的维度网络也会接入同一套 EMC 规则；不安装 BD 时模组照常工作。
+- **存入 BD 网络**：符合条件的物品会自动转为网络主人的 EMC，规则与 RS 相同（进度门槛、`sell` 黑名单、NBT 保护）。
+  - 未获得转化桌/便携转化桌时，默认只记录知识并正常存入 BD 网络，不产生 EMC。
+- **BD 终端购买**：BD 终端会显示已学习物品的虚拟 EMC 数量；取出时先消耗 BD 真实库存，不足部分扣 EMC。
+- 虚拟数量同样排除 `buy` 黑名单，并在 BD 终端约每秒刷新。
+- BD 网络界面右上区域显示当前 **EMC 余额**。
+- 首次解锁转化桌门槛时，会扫描玩家所在 BD 网络的真实库存，把符合条件的旧库存一次性结算为 EMC。
+- BD 网络的 EMC 主人使用该网络创建者/所有者（`DimensionsNet` owner）；主人离线时不会自动买卖。
+
 ### 4. EMC 余额与数量同步
 
 - RS 终端物品栏上方右侧显示金色 **EMC 余额**。
@@ -103,9 +115,10 @@
 
 1. 安装 Minecraft 1.20.1 + Forge 47.x。
 2. 将以下文件放入 `mods/`：
-   - `emc_rs-3.5.1.jar`
+   - `emc_rs-3.6.0.jar`
    - `refinedstorage-1.12.4.jar`
    - `ProjectE-1.20.1-PE1.0.1.jar`
+   - 可选：`beyonddimensions-0.7.27.jar` 或更高（0.7.30 已验证可加载）
 3. 启动游戏，不需要合成任何新方块。
 
 ---
@@ -181,6 +194,7 @@ sell = [
 - **进度门槛**：未获得转化桌/便携转化桌时不能用 EMC 取出；默认存入只记录知识并正常存储，不产 EMC。
 - **旧库存补结算**：首次解锁会一次性把网络真实库存中符合条件的物品转成 EMC；受 sell 黑名单和 NBT 保护限制。
 - **学习栏**：左侧学习按钮直接打开 ProjectE 转化桌界面（左侧输入圈）；RS 手动合成取产物自动记录知识。
+- **超越维度**：BD 网络共享同一套自动买卖/黑名单/NBT 保护/进度门槛；BD 终端显示虚拟 EMC 库存与 EMC 余额。
 - **无 EMC 物品需要真实 RS 存储**：网络里必须有存储盘/存储块且有空间，否则物品会弹回背包。
 - **EMC 按钮只加在方块 RS 终端上**；便携/无线终端仍能看到虚拟物品并按 EMC 取出，但没有按钮。
 - 只处理物品，不处理流体。
@@ -202,16 +216,19 @@ gradlew.bat build
 
 - `refinedstorage-1.12.4.jar`
 - `projecte-1.20.1-PE1.0.1.jar`
+- `beyonddimensions-0.7.30.jar`（可选；编译时用于兼容层）
 
 详见 [libs/README.md](libs/README.md)。
 
-产物：`build/libs/emc_rs-3.5.1.jar`。
+产物：`build/libs/emc_rs-3.6.0.jar`。
 
 ---
 
 ## 实现简述
 
 - Mixin `ItemStorageCacheMixin`：每次 RS 重建物品缓存时注入自动买入/自动卖出存储。
+- Mixin `UnifiedStorageMixin`：BD 网络存入自动转 EMC；取出真实库存优先，不足由 EMC 补足。
+- Mixin `ClientNetStorageMixin`：BD 终端客户端列表合并真实库存与虚拟 EMC 可购买数量。
 - Mixin `RootNetworkNodeMixin`：记录控制器放置者为网络 EMC 主人。
 - Mixin `NetworkMixin`：每约 1 秒按实时 EMC / 知识增量更新缓存数量（不重建缓存）。
 - `NetworkEmcSellStorage`：INSERT-only、最高优先级，自动把有 EMC 价值的物品转成 EMC。
