@@ -4,7 +4,7 @@
 >
 > 本模组的代码、功能设计、文档与封面均由 **AI 创作并实现**。
 >
-> 当前版本：**3.6.0** ｜ Minecraft **1.20.1** ｜ Forge **47.x** ｜ 前置：ProjectE、Refined Storage
+> 当前版本：**3.6.1** ｜ Minecraft **1.20.1** ｜ Forge **47.x** ｜ 前置：ProjectE、Refined Storage
 
 ## 一句话介绍
 
@@ -20,7 +20,7 @@
 | 英文名称 | EMC × Refined Storage |
 | Mod ID | `emc_rs` |
 | 作者 | EMC-RS Team（AI 创作） |
-| 当前版本 | 3.6.0 |
+| 当前版本 | 3.6.1 |
 | 支持版本 | Minecraft 1.20.1 |
 | 运行环境 | Forge 47.x |
 | 前置模组 | ProjectE 1.20.1-PE1.0.1、Refined Storage 1.12.4 |
@@ -97,6 +97,7 @@
 #### 3.6.0：超越维度兼容（可选）
 
 - 安装 **Beyond Dimensions（超越维度）** 后，BD 维度网络也会接入同一套 EMC 规则；不安装 BD 时模组照常加载。
+- v3.6.1 起 Refined Storage 也改为可选：只装项目E + 超越维度（不装 RS）即可加载并使用 BD 联动。
 - 存入 BD 网络：符合条件的物品自动转为网络主人的 EMC，规则与 RS 相同（转化桌进度门槛、sell 黑名单、NBT 保护）。
 - BD 终端显示已学习物品的虚拟 EMC 数量；取出时先消耗 BD 真实库存，不足扣 EMC。
 - BD 网络界面显示 EMC 余额；虚拟数量约每秒刷新。
@@ -142,7 +143,7 @@
 
 ## 使用流程（单人）
 
-1. 安装 Forge 1.20.1、ProjectE、Refined Storage，把 `emc_rs-3.6.0.jar` 放入 `mods/`。
+1. 安装 Forge 1.20.1、ProjectE、Refined Storage，把 `emc_rs-3.6.1.jar` 放入 `mods/`。
 2. 正常放置 RS 控制器，接上 RS 终端和**真实存储盘/存储块**。
 3. 控制器由你放置时会自动成为网络 EMC 主人；否则打开方块终端点一次 EMC 按钮绑定。
 4. **未获得转化桌/便携转化桌时：**
@@ -234,6 +235,12 @@
 把 `progression.convertWithoutTable` 改为 `true`：仍会产 EMC，但 EMC 取出仍锁定，直到获得桌子。
 
 ---
+
+## 版本 3.6.1 更新摘要
+
+- Refined Storage 改为可选依赖，修复仅安装超越维度时因缺少 RS 无法启动的问题。
+- RS 专属 Mixin/客户端事件/动作包仅在 RS 存在时注册。
+- 保留 3.6.0 的超越维度网络兼容。
 
 ## 版本 3.6.0 更新摘要
 
