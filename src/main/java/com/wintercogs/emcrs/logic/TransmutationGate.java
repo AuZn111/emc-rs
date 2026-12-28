@@ -1,6 +1,8 @@
 package com.wintercogs.emcrs.logic;
 
 import com.wintercogs.emcrs.config.EmcConfig;
+import com.wintercogs.emcrs.network.EmcNetworkHandler;
+import com.wintercogs.emcrs.network.GateStatePacket;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -70,6 +72,20 @@ public final class TransmutationGate {
 
     public static void unlock(ServerPlayer player) {
         player.getPersistentData().putBoolean(UNLOCKED_KEY, true);
+        EmcNetworkHandler.sendToPlayer(player, new GateStatePacket(true));
+    }
+
+    /** Sends the current gate state to a player's client (e.g. on login). */
+    public static void syncToClient(ServerPlayer player) {
+        boolean unlocked = !isGateEnabled()
+                || player.getPersistentData().getBoolean(UNLOCKED_KEY);
+        if (!unlocked && isGateEnabled()) {
+            unlocked = hasTableInInventory(player) || hasTableNearby(player) || hasTableAdvancement(player);
+            if (unlocked) {
+                player.getPersistentData().putBoolean(UNLOCKED_KEY, true);
+            }
+        }
+        EmcNetworkHandler.sendToPlayer(player, new GateStatePacket(unlocked));
     }
 
     public static void onBlockPlaced(BlockEvent.EntityPlaceEvent event) {
