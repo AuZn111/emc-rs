@@ -5,6 +5,7 @@ import com.refinedmods.refinedstorage.apiimpl.network.node.GridNetworkNode;
 import com.refinedmods.refinedstorage.screen.BaseScreen;
 import com.refinedmods.refinedstorage.screen.grid.GridScreen;
 import com.wintercogs.emcrs.EMCRS;
+import com.wintercogs.emcrs.client.bd.BdClientTicker;
 import moze_intel.projecte.api.capabilities.IKnowledgeProvider;
 import moze_intel.projecte.api.capabilities.PECapabilities;
 import moze_intel.projecte.utils.TransmutationEMCFormatter;
@@ -12,8 +13,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.ModList;
 
 import java.math.BigInteger;
 
@@ -51,6 +54,9 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void onScreenRender(ScreenEvent.Render.Post event) {
         if (!(event.getScreen() instanceof GridScreen gridScreen)) {
+            if (ModList.get().isLoaded("beyonddimensions")) {
+                BdClientTicker.renderEmc(event);
+            }
             return;
         }
 
@@ -73,5 +79,15 @@ public final class ClientEvents {
         int x = gridScreen.getGuiLeft() + 220 - width;
         int y = gridScreen.getGuiTop() + gridScreen.getYPlayerInventory() - 12;
         event.getGuiGraphics().drawString(minecraft.font, text, x, y, 0xFFD700, false);
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        if (ModList.get().isLoaded("beyonddimensions")) {
+            BdClientTicker.tick();
+        }
     }
 }
