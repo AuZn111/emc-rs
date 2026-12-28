@@ -8,9 +8,9 @@
 一个面向 **Minecraft 1.20.1 / Forge** 的 **等价交换（ProjectE）× 精致存储（Refined Storage）** 联动模组。
 
 - Mod ID：`emc_rs`
-- 当前版本：`3.6.0`
-- 前置：ProjectE `1.20.1-PE1.0.1`、Refined Storage `1.12.4`、Forge `47.x`
-- 可选兼容：Beyond Dimensions（超越维度）`0.7.27+`（0.7.30 已验证）
+- 当前版本：`3.6.1`
+- 前置：ProjectE `1.20.1-PE1.0.1`、Forge `47.x`
+- 网络联动：Refined Storage `1.12.4` 或 Beyond Dimensions（超越维度）`0.7.27+`（0.7.30 已验证）至少安装一个
 - 许可证：MIT
 - 下载：[GitHub Releases](https://github.com/AuZn111/emc-rs/releases)
 - 单人使用优化；无需额外方块。
@@ -82,9 +82,10 @@
   - 虚拟 EMC 商品（只处理真实库存）
 - 每个网络/主人只补结算一次；重复 tick 不会重复扣物品。重启后重新扫描也是幂等的，已转换的物品不会再次产生 EMC。
 
-### 超越维度兼容（可选，3.6.0）
+### 超越维度兼容（可选，3.6.0 起）
 
 - 安装 **Beyond Dimensions（超越维度）** 后，BD 的维度网络也会接入同一套 EMC 规则；不安装 BD 时模组照常工作。
+- 只安装 BD、不安装 Refined Storage 也能使用本模组的 BD 网络联动。
 - **存入 BD 网络**：符合条件的物品会自动转为网络主人的 EMC，规则与 RS 相同（进度门槛、`sell` 黑名单、NBT 保护）。
   - 未获得转化桌/便携转化桌时，默认只记录知识并正常存入 BD 网络，不产生 EMC。
 - **BD 终端购买**：BD 终端会显示已学习物品的虚拟 EMC 数量；取出时先消耗 BD 真实库存，不足部分扣 EMC。
@@ -115,10 +116,11 @@
 
 1. 安装 Minecraft 1.20.1 + Forge 47.x。
 2. 将以下文件放入 `mods/`：
-   - `emc_rs-3.6.0.jar`
-   - `refinedstorage-1.12.4.jar`
+   - `emc_rs-3.6.1.jar`
    - `ProjectE-1.20.1-PE1.0.1.jar`
-   - 可选：`beyonddimensions-0.7.27.jar` 或更高（0.7.30 已验证可加载）
+   - 二选一或都装：
+     - `refinedstorage-1.12.4.jar`
+     - `beyonddimensions-0.7.27.jar` 或更高（0.7.30 已验证）
 3. 启动游戏，不需要合成任何新方块。
 
 ---
@@ -195,6 +197,7 @@ sell = [
 - **旧库存补结算**：首次解锁会一次性把网络真实库存中符合条件的物品转成 EMC；受 sell 黑名单和 NBT 保护限制。
 - **学习栏**：左侧学习按钮直接打开 ProjectE 转化桌界面（左侧输入圈）；RS 手动合成取产物自动记录知识。
 - **超越维度**：BD 网络共享同一套自动买卖/黑名单/NBT 保护/进度门槛；BD 终端显示虚拟 EMC 库存与 EMC 余额。
+- **Refined Storage 不再是强制依赖**：只安装 BD 时模组仍可加载并只启用 BD 联动；只安装 RS 时只启用 RS 联动；两者都装时两者都启用。
 - **无 EMC 物品需要真实 RS 存储**：网络里必须有存储盘/存储块且有空间，否则物品会弹回背包。
 - **EMC 按钮只加在方块 RS 终端上**；便携/无线终端仍能看到虚拟物品并按 EMC 取出，但没有按钮。
 - 只处理物品，不处理流体。
@@ -220,7 +223,7 @@ gradlew.bat build
 
 详见 [libs/README.md](libs/README.md)。
 
-产物：`build/libs/emc_rs-3.6.0.jar`。
+产物：`build/libs/emc_rs-3.6.1.jar`。
 
 ---
 
