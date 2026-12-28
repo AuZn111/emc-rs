@@ -2,6 +2,21 @@
 
 All notable changes to EMC × Refined Storage.
 
+## 3.6.1
+
+### Fixed
+
+- Refined Storage is no longer a mandatory dependency. The mod now loads in a Beyond Dimensions-only modpack without Refined Storage.
+- Refined Storage mixins and client events are registered only when Refined Storage is present.
+- ProjectE transaction helpers were moved into an RS-free `EmcCore`; the Beyond Dimensions integration now uses it.
+- The RS action packet is registered only when Refined Storage is installed.
+
+### Verified
+
+- Dedicated server and dev client both start with Beyond Dimensions 0.7.30 and ProjectE, without Refined Storage.
+- BD functional test in that environment: locked insert stores normally, unlocked insert auto-sells, extraction uses real stock first and EMC for the shortfall.
+- With Refined Storage installed, both RS and BD mixins apply and the server still starts.
+
 ## 3.6.0
 
 ### Added
